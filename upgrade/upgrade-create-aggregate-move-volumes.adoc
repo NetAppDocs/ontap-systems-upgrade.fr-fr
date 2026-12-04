@@ -14,6 +14,10 @@ summary: 'Vous créez au moins un agrégat sur chacun des nouveaux nœuds afin d
 Vous créez au moins un agrégat sur chacun des nouveaux nœuds afin de stocker les volumes que vous voulez déplacer des nœuds d'origine. Vous devez identifier un agrégat pour chaque volume et les déplacer individuellement.
 
 .Avant de commencer
+* Si vous utilisez ONTAP 9.19.1 ou une version antérieure et que vous déplacez un volume d'un système utilisant la compression adaptative 8k vers un système prenant en charge la technologie QuickAssist et la compression 32k, vous devez link:https://docs.netapp.com/us-en/ontap/volumes/increase-volume-active-file-system-size.html["augmenter la taille du système de fichier actif du volume"^] avant de déplacer le volume.
++
+Apprenez-en plus sur link:https://docs.netapp.com/us-en/ontap/concepts/builtin-storage-efficiency-concept.html["Plateformes AFF et FAS prenant en charge la technologie QuickAssist et la compression 32k"^]
+
 * Les relations de miroir de protection des données doivent avoir été initialisées avant de déplacer un volume.
 +
 https://docs.netapp.com/us-en/ontap/data-protection-disaster-recovery/index.html["Rechercher la procédure de protection des données requise"^].

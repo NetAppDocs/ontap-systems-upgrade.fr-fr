@@ -132,7 +132,7 @@ CAUTION: Cette procédure s'applique strictement aux configurations de mise à n
 
 | FAS9000 | FAS9500 | 9.10.1P10, 9.11.1P6 et versions ultérieures 
 |===
-^1^ lorsque vous effectuez une mise à niveau vers un système introduit dans ONTAP 9.15.1 ou version ultérieure, ONTAP convertit l'efficacité du stockage de tous les volumes à provisionnement fin existants, y compris ceux qui n'utilisent pas l'efficacité du stockage, et applique les nouvelles fonctionnalités d'efficacité du stockage qui utilisent la fonctionnalité de déchargement matériel. Il s'agit d'un processus automatique en arrière-plan, sans impact visible sur les performances du système. https://docs.netapp.com/us-en/ontap/concepts/builtin-storage-efficiency-concept.html["En savoir plus >>"^]
+^1^ Lors de la mise à niveau d’un système qui ne prend pas en charge la technologie QuickAssist (QAT) vers un système qui la prend en charge, ONTAP convertit l’efficacité du stockage des volumes existants de la compression adaptative 8k à la compression de données 32k à l’aide d’un processeur de déchargement dédié. QAT est requis pour l’efficacité du stockage du processeur de déchargement dédié et est activé par défaut sur les systèmes pris en charge. link:https://docs.netapp.com/us-en/ontap/concepts/builtin-storage-efficiency-concept.html["Découvrez-en plus sur les systèmes prenant en charge QAT et l’efficacité du stockage avec processeur de déchargement dédié"^].
 
 ^2^ Les systèmes AFF A200 et FAS2620 ne prennent pas en charge les versions ONTAP ultérieures à 9.11.1.
 

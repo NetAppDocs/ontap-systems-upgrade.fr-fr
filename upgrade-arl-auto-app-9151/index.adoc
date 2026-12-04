@@ -30,15 +30,7 @@ Les termes « node1 », « node2 », « node3 » et « node4 » servent uniqueme
 * Cette procédure est complexe et suppose que vous avez des compétences avancées en administration de ONTAP. Vous devez également lire et comprendre le link:guidelines_for_upgrading_controllers_with_arl.html["directives pour la mise à niveau des contrôleurs avec ARL"] et le link:overview_of_the_arl_upgrade.html["Séquence de mise à niveau ARL"] avant de commencer la mise à niveau.
 * Cette procédure suppose que le matériel de remplacement du contrôleur est nouveau et qu'il n'a pas été utilisé. Les étapes requises pour préparer les contrôleurs utilisés avec la `wipeconfig` commande ne sont pas incluses dans cette procédure. Vous devez contacter le support technique si vous avez déjà utilisé le matériel de remplacement du contrôleur.
 * Vous pouvez suivre cette procédure pour mettre à niveau le matériel du contrôleur dans des clusters de plus de deux nœuds. Toutefois, vous devez effectuer la procédure séparément pour chaque paire haute disponibilité du cluster.
-* Lorsque vous effectuez une mise à niveau vers un système introduit dans ONTAP 9.15.1 ou version ultérieure, ONTAP convertit l'efficacité du stockage des volumes existants et applique les nouvelles fonctionnalités d'efficacité du stockage qui utilisent la fonctionnalité de déchargement matériel. Il s'agit d'un processus automatique en arrière-plan, sans impact visible sur les performances du système.
-+
-** Pour les systèmes AFF A20, AFF A30, AFF A50, AFF A70, AFF A90, AFF A1K, AFF C30, AFF C60 et AFF C80, ONTAP convertit l'efficacité du stockage de tous les volumes à provisionnement fin existants, y compris ceux qui n'utilisent pas l'efficacité du stockage.
-** Pour les systèmes FAS70 et FAS90, ONTAP ne convertit que l'efficacité du stockage des volumes existants à provisionnement fin pour lesquels l'efficacité du stockage est activée avant la mise à niveau.
-
-
-+
-link:https://docs.netapp.com/us-en/ontap/concepts/builtin-storage-efficiency-concept.html["En savoir plus sur l'efficacité du stockage"^].
-
+* Lors de la mise à niveau d'un système qui ne prend pas en charge la technologie QuickAssist (QAT) vers un système qui la prend en charge, ONTAP convertit l'efficacité du stockage des volumes existants de la compression adaptative 8k à la compression des données 32k à l'aide d'un processeur de déchargement dédié. QAT est requis pour l'efficacité du stockage du processeur de déchargement dédié et il est activé par défaut sur les systèmes pris en charge. link:https://docs.netapp.com/us-en/ontap/concepts/builtin-storage-efficiency-concept.html["Découvrez-en plus sur les systèmes prenant en charge QAT et l’efficacité du stockage avec processeur de déchargement dédié"^].
 * Les systèmes AFF A20, AFF A50, AFF A70, AFF A90, AFF A1K, FAS70 et FAS90 partagent des ports réseau de 100 GbE pour les connexions en cluster et haute disponibilité. Ces systèmes peuvent prendre en charge des connexions de cluster 10 GbE ou 25 GbE avec les anciens switchs de cluster. Cependant, NetApp recommande de mettre à jour les vitesses de cluster 100 GbE lorsque les switchs 10 GbE et 25 GbE ne sont plus nécessaires. Pour plus d'informations, consultez les articles suivants de la base de connaissances :
 +
 --
